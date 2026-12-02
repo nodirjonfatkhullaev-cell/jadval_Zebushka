@@ -60,7 +60,7 @@
 
 <script>
 // Неделя 1 начинается в понедельник 28.09.2026. Учебных недель — 20.
-// Неделя 7 = 09.11–15.11.2026, неделя 8 начинается 16.11.2026.
+// Неделя 10 = 30.11–06.12.2026.
 const WEEK1_MONDAY = Date.UTC(2026, 8, 28);
 const FIRST_DAY    = Date.UTC(2026, 8, 28);  // 28.09.2026
 const LAST_DAY     = Date.UTC(2027, 1, 27);  // 27.02.2027
@@ -70,21 +70,20 @@ const DAY_RU = ["Воскресенье","Понедельник","Вторни�
 const DAY_UZ = ["Yakshanba","Dushanba","Seshanba","Chorshanba","Payshanba","Juma","Shanba"];
 const MONTH = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
 
-const LOTIN  = "Lotin tili va tibbiy terminologiya";
-const TARIX  = "O'zbekistonning eng yangi tarixi";
+const LOTIN   = "Lotin tili va tibbiy terminologiya";
+const TARIX   = "O'zbekistonning eng yangi tarixi";
 const AXBOROT = "Tibbiyotda axborot texnologiyalari";
-const PSIX   = "Tibbiyot psixologiyasi va shaxslararo muloqat";
-const ANAT   = "Anatomiya va fiziologiya";
-const RUS    = "Rus tili";
+const PSIX    = "Tibbiyot psixologiyasi va shaxslararo muloqat";
+const ANAT    = "Anatomiya va fiziologiya";
+const RUS     = "Rus tili";
 const QD = "Qarshiboyeva D.";
 const SM = "Siddiqova M.";
 const GN = "G'ulomxo'jayeva N.";
 const MI = "Muslimova I.";
 
 // [день (1=Пн..6=Сб), пара, начало, конец, предмет, недели, аудитория, преподаватели]
-// Пустая аудитория/преподаватель — данных нет, на карточке строка не выводится.
 const L = [
-  // Понедельник
+  // Понедельник (Dushanba)
   [1,"II","9:30","10:50",PSIX,"5-7","303",SM],
   [1,"II","9:30","10:50",ANAT,"8-20","",""],
   [1,"III","11:20","12:40",PSIX,"5-7","303",SM],
@@ -93,23 +92,24 @@ const L = [
   [1,"V","14:20","15:40",LOTIN,"1-4","402",QD],
   [1,"VI","15:50","17:10",LOTIN,"1-4","402",QD],
 
-  // Вторник
+  // Вторник (Seshanba)
   [2,"IV","12:50","14:10",PSIX,"5-7","303",SM],
   [2,"IV","12:50","14:10",RUS,"8-20","",GN],
   [2,"V","14:20","15:40",TARIX,"1-20","207",MI],
   [2,"VI","15:50","17:10",AXBOROT,"1-20","6","Muxammadiyev B."],
 
-  // Среда
+  // Среда (Chorshanba)
   [3,"I","8:00","9:20",RUS,"5-7","202",GN],
+  [3,"I","8:00","9:20",AXBOROT,"10-20","","Muxammadiyev B."],
   [3,"II","9:30","10:50",RUS,"1-4,8-20","202",GN],
   [3,"II","9:30","10:50",PSIX,"5-7","303",SM],
   [3,"III","11:20","12:40",LOTIN,"1-4","402",QD],
   [3,"III","11:20","12:40",PSIX,"5-7","303",SM],
   [3,"III","11:20","12:40",ANAT,"8-20","",""],
   [3,"IV","12:50","14:10",LOTIN,"1-4","403",QD],
-  [3,"IV","12:50","14:10",ANAT,"8-20","",""],
+  [3,"IV","12:50","14:10",ANAT,"8-9","",""],
 
-  // Четверг
+  // Четверг (Payshanba)
   [4,"I","8:00","9:20",LOTIN,"1-4","404",QD],
   [4,"II","9:30","10:50",LOTIN,"1-4","405",QD],
   [4,"III","11:20","12:40",LOTIN,"3-4","405",QD],
@@ -117,8 +117,9 @@ const L = [
   [4,"IV","12:50","14:10",PSIX,"5-6","303",SM],
   [4,"IV","12:50","14:10",ANAT,"8-20","",""],
   [4,"V","14:20","15:40",PSIX,"5-6","303",SM],
+  [4,"V","14:20","15:40",AXBOROT,"10","","Muxammadiyev B."],
 
-  // Пятница
+  // Пятница (Juma)
   [5,"II","9:30","10:50",PSIX,"5-6","303",SM],
   [5,"III","11:20","12:40",PSIX,"5-6","303",SM],
   [5,"III","11:20","12:40",ANAT,"8-20","",""],
@@ -127,14 +128,15 @@ const L = [
   [5,"V","14:20","15:40",ANAT,"8-20","",""],
   [5,"VI","15:50","17:10",LOTIN,"1-4","408",QD],
 
-  // Суббота (неделя 7 — только 14.11.2026; недели 8-20 — все остальные субботы)
+  // Суббота (Shanba)
   [6,"I","8:00","9:20",LOTIN,"1-4","409",QD],
   [6,"II","9:30","10:50",LOTIN,"1-4","410",QD],
   [6,"II","9:30","10:50",PSIX,"5-6","306",SM],
+  [6,"II","9:30","10:50",RUS,"10-20","",GN],
   [6,"III","11:20","12:40",PSIX,"5-6","306",SM],
   [6,"III","11:20","12:40",ANAT,"7-20","",""],
   [6,"IV","12:50","14:10",TARIX,"7","",MI],
-  [6,"IV","12:50","14:10",RUS,"8-20","",GN],
+  [6,"IV","12:50","14:10",RUS,"8-9","",GN],
 ];
 
 function inWeek(spec, w) {
